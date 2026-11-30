@@ -8,7 +8,7 @@ FitZone est un projet de Data Mining visant à analyser les comportements des ab
 
 FitZone est une chaîne fictive de 14 salles de sport implantées en Île-de-France, comptant près de 10 000 abonnés.
 
-L'entreprise fait face à un taux de résiliation supérieur à 30 % par an. Elle souhaite mieux comprendre les facteurs associés à ces départs et améliorer ses actions de fidélisation.
+Sur la dernière année, les résiliations ont progressé de 30 %. L'entreprise souhaite mieux comprendre les facteurs associés à ces départs et améliorer ses actions de fidélisation.
 
 L'étude repose sur deux fichiers CSV :
 
@@ -22,7 +22,7 @@ Ces données font l'objet d'une préparation avant les différentes analyses.
 Le projet vise à répondre à plusieurs problématiques :
 
 - Identifier les caractéristiques et comportements associés aux résiliations.
-- Étudier l'influence de la distance entre le domicile et la salle.
+- Étudier la relation entre la distance domicile-salle et la résiliation.
 - Prédire la fréquentation mensuelle des abonnés.
 - Identifier les facteurs associés à la fréquentation.
 - Déterminer quels abonnés contacter en priorité pour une campagne de fidélisation.
@@ -31,7 +31,7 @@ Le projet vise à répondre à plusieurs problématiques :
 - Analyser l'intérêt économique des différents segments.
 - Détecter les abonnés atypiques.
 
-L'objectif final est de proposer **trois recommandations commerciales concrètes, justifiées et chiffrées**.
+L'objectif final est de proposer **trois recommandations commerciales concrètes, justifiées par les résultats des analyses et accompagnées de bénéfices attendus**.
 
 ## 3. Technologies utilisées
 
@@ -195,7 +195,7 @@ Les traitements et analyses du projet comprennent :
 - L'analyse des résiliations et des comportements des abonnés.
 - L'entraînement et l'évaluation des modèles de régression.
 - La prédiction du risque de résiliation et la priorisation des appels.
-- La segmentation des abonnés avec K-Means.
+- La segmentation des abonnés avec K-means.
 - L'analyse économique des différents profils.
 - La détection des abonnés atypiques avec Isolation Forest.
 
@@ -236,9 +236,14 @@ Le projet est organisé en cinq phases, conformément au guide de travail.
 
 Cette phase a permis d'explorer les deux fichiers CSV, d'identifier les anomalies et de nettoyer les données.
 
-Les principaux traitements concernent les doublons, les valeurs manquantes, les anciennetés négatives et les prix mensuels nuls.
+Les principaux traitements concernent :
 
-Après nettoyage, nous disposons de **797 abonnés et 14 salles**.
+- La suppression de 40 doublons.
+- Le traitement de 40 valeurs manquantes.
+- La suppression de trois abonnés présentant une ancienneté négative.
+- La correction de trois prix mensuels nuls.
+
+Après nettoyage, nous disposons de **797 abonnés et 14 salles**, contre 840 abonnés initialement.
 
 Les traitements sont détaillés dans [la documentation de la phase 1](docs/phase1_exploration_preprocessing.md).
 
@@ -249,13 +254,19 @@ Les traitements sont détaillés dans [la documentation de la phase 1](docs/phas
 Cette phase répond aux questions 1 à 4 du projet :
 
 - Analyse des résiliations selon les formules, les créneaux et les prix.
-- Étude de l'influence de la distance domicile-salle.
+- Étude de la relation entre la distance domicile-salle et la résiliation.
 - Prédiction de la fréquentation mensuelle avec une régression linéaire et un Random Forest.
 - Évaluation et comparaison des modèles.
 
-Le taux global de résiliation observé sur les 797 abonnés analysés est de **23,71 %**.
+Le taux global de résiliation observé sur les 797 abonnés analysés est de **23,71 %**, soit 189 abonnés ayant résilié.
 
-La régression linéaire obtient un **R² de 0,596** sur le jeu de test, contre **0,514** pour le Random Forest optimisé.
+| Modèle | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Modèle de référence (DummyRegressor) | 3,38 | 4,43 | ≈ 0 |
+| Régression linéaire | **2,27** | **2,81** | **0,596** |
+| Random Forest optimisé | 2,41 | 3,08 | 0,514 |
+
+La régression linéaire est retenue, car elle obtient les meilleurs résultats sur le jeu de test, avec une erreur absolue moyenne de 2,27 visites par mois.
 
 Les résultats sont détaillés dans [la documentation de la phase 2](docs/phase2_analyse.md).
 
@@ -265,16 +276,42 @@ Les résultats sont détaillés dans [la documentation de la phase 2](docs/phase
 
 Cette phase répond aux questions 5 et 6 du projet.
 
-Une régression logistique a été entraînée pour estimer le risque de résiliation et classer les abonnés à contacter en priorité.
+Une régression logistique avec équilibrage des classes a été entraînée pour estimer le risque de résiliation et classer les abonnés à contacter en priorité.
 
-Sur le jeu de test de 160 abonnés :
+Les données ont été réparties en deux ensembles :
 
-- **32 abonnés prioritaires** : 15 résiliations identifiées.
-- **64 abonnés prioritaires** : 28 résiliations identifiées.
+- 637 abonnés pour l'entraînement.
+- 160 abonnés pour le test.
+
+Le modèle obtient les résultats suivants sur le jeu de test :
+
+| Indicateur | Résultat |
+|---|---:|
+| Exactitude (Accuracy) | 71 % |
+| Précision des résiliés | 43 % |
+| Rappel des résiliés | 61 % |
+| F1-score des résiliés | 0,50 |
+
+Sur le jeu de test de 160 abonnés, le classement selon le risque de résiliation permet d'obtenir les résultats suivants :
+
+| Abonnés prioritaires | Résiliés identifiés |
+|---|---:|
+| 32 | 15 |
+| 64 | 28 |
 
 Ces sélections reproduisent les proportions de 80 et 160 appels parmi 400 abonnés.
 
-Une simulation économique, fondée sur des hypothèses, estime un **gain net mensuel de 72,50 €** pour les 32 appels supplémentaires sur cet échantillon.
+Le doublement de la capacité d'appel permet d'identifier 13 résiliés supplémentaires sur le jeu de test.
+
+Une simulation économique repose sur trois hypothèses :
+
+- Un taux de rétention de 30 % parmi les résiliés contactés.
+- Un revenu mensuel préservé de 35 € par abonné retenu.
+- Un coût de 2 € par appel.
+
+Sous ces hypothèses, le gain net supplémentaire simulé pour un mois est de **72,50 €** pour les 32 appels supplémentaires sur cet échantillon.
+
+Ce résultat constitue une estimation et non un gain réellement mesuré lors d'une campagne de fidélisation.
 
 Les résultats et les limites sont détaillés dans [la documentation de la phase 3](docs/phase3_fidelisation_priorisation.md).
 
@@ -284,11 +321,11 @@ Les résultats et les limites sont détaillés dans [la documentation de la phas
 
 Cette phase répond aux questions 7 à 9 du projet.
 
-L'algorithme K-Means a été utilisé pour segmenter les abonnés à partir de six variables numériques standardisées.
+L'algorithme K-means a été utilisé pour segmenter les abonnés à partir de six variables numériques standardisées.
 
 Le nombre de clusters a été étudié à partir de l'inertie et du score de silhouette, pour des valeurs de K comprises entre 2 et 10.
 
-Bien que K = 2 obtienne le meilleur score de silhouette, K = 4 a été retenu afin de disposer de profils plus détaillés et exploitables sur le plan marketing.
+Bien que K = 2 obtienne le meilleur score de silhouette (0,429), K = 4 a été retenu (0,268) afin de disposer de profils plus détaillés et exploitables sur le plan marketing.
 
 Quatre profils ont été retenus :
 
@@ -299,13 +336,15 @@ Quatre profils ont été retenus :
 | Les insatisfaits | 192 | 39,06 % |
 | Les éloignés | 128 | 37,50 % |
 
-L'analyse économique des segments montre que les fidèles Premium représentent environ **35 % du chiffre d'affaires mensuel théorique**, tandis que les insatisfaits représentent environ **36 % du manque à gagner associé aux résiliations**.
+L'analyse économique des segments montre que les fidèles Premium représentent **35,33 % du chiffre d'affaires mensuel théorique**, tandis que les insatisfaits représentent **36,10 % du manque à gagner associé aux résiliations**.
+
+Les insatisfaits et les éloignés concentrent ensemble 60,82 % des pertes liées aux résiliations, soit 3 456,40 € par mois.
 
 L'algorithme Isolation Forest a ensuite permis d'identifier **40 abonnés atypiques, dont 35 Premium**, avec une proportion d'atypiques fixée à 5 %.
 
 Ces abonnés se distinguent notamment par une fréquentation élevée, une utilisation importante du coaching et un nombre de réclamations supérieur à celui des autres abonnés.
 
-Une simulation économique, fondée sur l'hypothèse d'un coaching inclus dans l'abonnement Premium et d'un coût de 25 € par séance, met en évidence une marge mensuelle partielle simulée négative pour les Premium atypiques.
+Une simulation économique, fondée sur l'hypothèse d'un coaching inclus dans l'abonnement Premium et d'un coût de 25 € par séance, met en évidence une **marge mensuelle partielle simulée de −1 249,19 €** pour les 35 Premium atypiques.
 
 En l'absence de données sur les coûts réels, cette simulation ne permet pas de déterminer leur rentabilité effective.
 
@@ -323,7 +362,7 @@ Cette dernière phase consiste à :
 - Mettre en place des tests automatisés.
 - Vérifier la cohérence des réponses aux neuf questions.
 - Synthétiser les principaux résultats des analyses.
-- Formuler trois recommandations commerciales concrètes, justifiées et chiffrées.
+- Formuler trois recommandations commerciales concrètes et justifiées.
 - Finaliser la documentation et les livrables du projet.
 - Préparer la soutenance.
 
@@ -331,11 +370,46 @@ Le code des quatre premières phases a été harmonisé et l'arborescence du pro
 
 L'exécution complète du programme a été vérifiée dans l'environnement `fitzone-dm`. Les traitements, les modèles et les graphiques sont générés sans erreur lors de cette vérification.
 
-Les tests automatisés, les recommandations finales et les livrables restent en préparation.
+Les documentations des quatre phases ont été harmonisées avec les résultats du programme final.
+
+#### Recommandations commerciales
+
+À partir des résultats obtenus, trois recommandations ont été retenues.
+
+**1. Doubler les appels de fidélisation**
+
+Passer de 80 à 160 appels parmi les 400 abonnés arrivant en fin d'engagement, en ciblant les abonnés présentant les risques de résiliation les plus élevés.
+
+- Justification : 13 résiliés supplémentaires identifiés sur le jeu de test.
+- Gain attendu : davantage d'abonnés retenus et un gain net supplémentaire simulé de 72,50 € sur le jeu de test, sous les hypothèses retenues.
+
+**2. Fidéliser les insatisfaits et les éloignés**
+
+Rappeler les abonnés sous 48 heures après une réclamation et proposer aux abonnés éloignés un transfert vers une salle FitZone plus proche, lorsque cela est possible.
+
+- Justification : ces deux profils concentrent 60,82 % des pertes liées aux résiliations.
+- Gain attendu : améliorer la satisfaction, réduire les résiliations et préserver une partie des revenus perdus.
+
+**3. Revoir l'offre Premium**
+
+Envisager de limiter le nombre de séances de coaching incluses dans l'abonnement Premium à deux par mois et de facturer les séances supplémentaires, après vérification des coûts réels et des conditions contractuelles.
+
+- Justification : une marge mensuelle partielle simulée de −1 249,19 € pour les 35 Premium atypiques.
+- Gain attendu : améliorer l'équilibre économique de l'offre Premium et maîtriser les coûts liés au coaching.
+
+Ces recommandations s'appuient sur les résultats des analyses. Leur efficacité réelle devra être évaluée après leur mise en application.
+
+La présentation de soutenance a été finalisée. Les tests automatisés, le rapport final et la préparation orale restent en cours de finalisation.
 
 ## 7. Organisation du travail et collaboration
 
-Le projet est réalisé en groupe de cinq membres.
+Le projet est réalisé en groupe de cinq membres :
+
+- MBUNGU Trésor
+- MONTEIRO Marie-Christy
+- Pakou Nathan
+- FOZE Junior
+- FAMPOU SIMO Ralph Dylan
 
 Chaque membre travaille sur sa propre branche afin de développer et de tester ses contributions.
 
@@ -378,7 +452,7 @@ Les livrables du projet comprennent :
 - Les résultats des explorations et des modèles.
 - Les graphiques et évaluations associés.
 - Les tests automatisés.
-- Trois recommandations finales argumentées et chiffrées.
+- Trois recommandations finales argumentées.
 - La documentation des différentes phases.
 - Le rapport final au format PDF.
 - La présentation de soutenance au format PDF.
@@ -388,6 +462,6 @@ Les deux livrables PDF seront disponibles dans le dossier `docs/` :
 | Document | Fichier prévu | Statut |
 |---|---|---|
 | Rapport final | `docs/FitZone_Rapport.pdf` | En préparation |
-| Présentation de soutenance | `docs/FitZone_Soutenance.pdf` | En préparation |
+| Présentation de soutenance | `docs/FitZone_Soutenance.pdf` | Finalisée, PDF à intégrer |
 
 Le dépôt sera enrichi progressivement jusqu'à la finalisation du projet.
