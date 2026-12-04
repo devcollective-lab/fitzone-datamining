@@ -44,7 +44,6 @@ Le projet utilise **Python 3.13** et les bibliothèques suivantes :
 | Matplotlib | Visualisation des données |
 | Seaborn | Visualisation statistique |
 | Scikit-learn | Régression, classification, clustering et détection des anomalies |
-| Pytest | Tests automatisés (à venir) |
 
 Le développement repose sur des scripts Python (`.py`), sans notebooks Jupyter.
 
@@ -67,14 +66,15 @@ fitzone-datamining/
 │   ├── clustering.py         # Segmentation et détection des anomalies
 │   ├── evaluation.py         # Évaluation des modèles
 │   └── visualization.py      # Graphiques
-├── tests/                    # Tests automatisés
 ├── outputs/
 │   └── figures/              # Graphiques générés
 ├── docs/
 │   ├── phase1_exploration_preprocessing.md
 │   ├── phase2_analyse.md
 │   ├── phase3_fidelisation_priorisation.md
-│   └── phase4_segmentation.md
+│   ├── phase4_segmentation.md
+│   ├── FitZone_Rapport.pdf
+│   └── FitZone_Soutenance.pdf
 ├── main.py                   # Point d'entrée
 ├── requirements.txt          # Dépendances
 ├── .gitignore
@@ -83,7 +83,7 @@ fitzone-datamining/
 
 La documentation des traitements et des résultats est disponible dans `docs/`.
 
-Le rapport final et la présentation de soutenance seront également ajoutés à ce dossier au format PDF.
+Ce dossier contient également le rapport final et la présentation de soutenance au format PDF.
 
 ## 5. Installation et configuration
 
@@ -220,7 +220,7 @@ Ces graphiques sont générés localement et exclus du versionnement Git.
 
 ## 6. Méthodologie
 
-Le projet est organisé en cinq phases, conformément au guide de travail.
+Le projet a été organisé en cinq phases, conformément au guide de travail.
 
 | Phase | Description | Statut |
 |---|---|---|
@@ -228,7 +228,7 @@ Le projet est organisé en cinq phases, conformément au guide de travail.
 | 2 | Analyse des comportements et prédiction | Terminée |
 | 3 | Fidélisation et priorisation | Terminée |
 | 4 | Segmentation et détection des anomalies | Terminée |
-| 5 | Synthèse et finalisation | En cours |
+| 5 | Synthèse et finalisation | Terminée |
 
 ### Phase 1 — Exploration et préparation des données
 
@@ -352,23 +352,22 @@ Les résultats, les hypothèses et les limites sont détaillés dans [la documen
 
 ### Phase 5 — Synthèse et finalisation
 
-**Statut : en cours.**
+**Statut : terminée.**
 
-Cette dernière phase consiste à :
+Cette dernière phase a permis de :
 
 - Vérifier et harmoniser le code des différentes phases.
 - Finaliser l'organisation et les dépendances du projet.
 - Vérifier le bon fonctionnement du programme.
-- Mettre en place des tests automatisés.
 - Vérifier la cohérence des réponses aux neuf questions.
 - Synthétiser les principaux résultats des analyses.
 - Formuler trois recommandations commerciales concrètes et justifiées.
 - Finaliser la documentation et les livrables du projet.
-- Préparer la soutenance.
+- Préparer et réaliser la soutenance.
 
 Le code des quatre premières phases a été harmonisé et l'arborescence du projet a été finalisée.
 
-L'exécution complète du programme a été vérifiée dans l'environnement `fitzone-dm`. Les traitements, les modèles et les graphiques sont générés sans erreur lors de cette vérification.
+L'exécution complète du programme a été vérifiée dans l'environnement `fitzone-dm`. Les traitements, les modèles et les graphiques ont été générés sans erreur lors de cette vérification.
 
 Les documentations des quatre phases ont été harmonisées avec les résultats du programme final.
 
@@ -399,11 +398,11 @@ Envisager de limiter le nombre de séances de coaching incluses dans l'abonnemen
 
 Ces recommandations s'appuient sur les résultats des analyses. Leur efficacité réelle devra être évaluée après leur mise en application.
 
-La présentation de soutenance a été finalisée. Les tests automatisés, le rapport final et la préparation orale restent en cours de finalisation.
+Le rapport final et le support de soutenance ont été finalisés et intégrés au dépôt.
 
 ## 7. Organisation du travail et collaboration
 
-Le projet est réalisé en groupe de cinq membres :
+Le projet a été réalisé en groupe de cinq membres :
 
 - MBUNGU Trésor
 - MONTEIRO Marie-Christy
@@ -411,13 +410,13 @@ Le projet est réalisé en groupe de cinq membres :
 - FOZE Junior
 - FAMPOU SIMO Ralph Dylan
 
-Chaque membre travaille sur sa propre branche afin de développer et de tester ses contributions.
+Chaque membre a travaillé sur sa propre branche afin de développer et de vérifier ses contributions.
 
-Les résultats et les approches sont ensuite comparés collectivement. Les solutions retenues sont intégrées progressivement à la branche principale.
+Les résultats et les approches ont ensuite été comparés collectivement. Les solutions retenues ont été intégrées progressivement à la branche principale.
 
 ### Gestion des branches
 
-Chaque membre crée sa branche de travail à partir de `main` :
+Les branches individuelles de travail ont été créées à partir de `main` :
 
 ```bash
 git switch main
@@ -425,17 +424,19 @@ git pull origin main
 git switch -c nom-de-branche
 ```
 
-Les modifications sont enregistrées avec des commits réguliers et explicites.
+Les modifications ont été enregistrées avec des commits réguliers et explicites.
 
-Pour publier une branche :
+La publication des branches individuelles repose sur la commande suivante :
 
 ```bash
 git push -u origin nom-de-branche
 ```
 
-Une Pull Request permet ensuite de proposer les modifications à intégrer.
+Une Pull Request permet de proposer les modifications à intégrer.
 
 ### Règles de collaboration
+
+Les règles de collaboration définies pour le projet étaient les suivantes :
 
 - Chaque membre travaille sur sa propre branche.
 - Les contributions doivent être compréhensibles et justifiées.
@@ -451,17 +452,22 @@ Les livrables du projet comprennent :
 - Le code source des traitements et des analyses.
 - Les résultats des explorations et des modèles.
 - Les graphiques et évaluations associés.
-- Les tests automatisés.
 - Trois recommandations finales argumentées.
 - La documentation des différentes phases.
 - Le rapport final au format PDF.
 - La présentation de soutenance au format PDF.
 
-Les deux livrables PDF seront disponibles dans le dossier `docs/` :
+Les deux livrables PDF sont disponibles dans le dossier `docs/` :
 
-| Document | Fichier prévu | Statut |
+| Document | Fichier | Statut |
 |---|---|---|
-| Rapport final | `docs/FitZone_Rapport.pdf` | En préparation |
-| Présentation de soutenance | `docs/FitZone_Soutenance.pdf` | Finalisée, PDF à intégrer |
+| Rapport final | [FitZone_Rapport.pdf](docs/FitZone_Rapport.pdf) | Finalisé |
+| Présentation de soutenance | [FitZone_Soutenance.pdf](docs/FitZone_Soutenance.pdf) | Finalisée |
 
-Le dépôt sera enrichi progressivement jusqu'à la finalisation du projet.
+## 9. Conclusion
+
+Le projet FitZone a permis d'appliquer différentes méthodes de Data Mining à des problématiques concrètes de fréquentation, de résiliation et de fidélisation.
+
+Les analyses réalisées ont permis de mieux comprendre les comportements des abonnés, d'identifier les profils prioritaires et de proposer des recommandations commerciales fondées sur les résultats obtenus.
+
+Les cinq phases du projet sont terminées. Le code source, la documentation, le rapport final et le support de soutenance constituent la version finale du projet.
